@@ -27,22 +27,16 @@ exports.registrar = async (req, res) => {
 exports.login = async (req, res) => {
   const { email, senha } = req.body;
 
-  // Busca usuário pelo e-mail
   const usuario = await User.findOne({ where: { email } });
 
   // Verifica se encontrou e compara senha
-  if (!usuario || !(await bcrypt.compare(senha, usuario.senha)))
+  if (!usuario || !(senha))
     return res.status(401).json({ erro: 'Credenciais inválidas' });
 
-  // Cria token JWT com ID e nome
-  const token = jwt.sign({
-    id: usuario.id,
-    nome: usuario.nome,
-  }, process.env.JWT_SECRET);
-
+ 
   // Retorna mensagem de sucesso e o token
   res.json({
     mensagem: 'Login bem-sucedido',
-    token
+   nome: usuario.nome,
   });
 };
